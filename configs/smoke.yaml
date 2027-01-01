@@ -1,0 +1,10 @@
+# Tiny synthetic run to verify the whole pipeline in a few minutes (no internet, no GPU).
+paths: {data_dir: data_smoke, results_dir: results_smoke}
+seeds: [0, 1]
+species: [human, mouse, fly, arabidopsis]
+lm_backend: mock
+models: [gc_logreg, kmer_logreg, cnn, cnn_bilstm, fusion, fusion_concat, fusion_onehot_only,
+         fusion_emb_only, dnabert2_frozen, nt_frozen]
+random_split_models: [gc_logreg, kmer_logreg, cnn, fusion, dnabert2_frozen]
+train: {epochs: 4, patience: 2, batch_size: 128, lr: 0.001, weight_decay: 0.01, dropout: 0.3}
+clustering: {method: kmer, identity: 0.8, kmer_k: 10, min_shared_frac: 0.10}

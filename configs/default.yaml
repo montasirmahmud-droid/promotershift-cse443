@@ -1,0 +1,67 @@
+# PromoterShift default configuration. Override any key with a second YAML (see smoke.yaml).
+paths:
+  data_dir: data
+  results_dir: results
+
+seeds: [0, 1, 2]          # model-training seeds (mean +- std over these)
+split_seed: 42            # fixed seed for the data splits (identical across models)
+
+species: [human, mouse, fly, arabidopsis]
+
+# Sources. If a download fails, put the files manually in data/raw/ using the names
+# <species>.bed and <species>.fa (see README).
+sources:
+  human:
+    bed: https://epd.expasy.org/ftp/epdnew/H_sapiens/current/Hs_EPDnew.bed
+    genome: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+  mouse:
+    bed: https://epd.expasy.org/ftp/epdnew/M_musculus/current/Mm_EPDnew.bed
+    genome: https://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/mm10.fa.gz
+  fly:
+    bed: https://epd.expasy.org/ftp/epdnew/D_melanogaster/current/Dm_EPDnew.bed
+    genome: https://hgdownload.soe.ucsc.edu/goldenPath/dm6/bigZips/dm6.fa.gz
+  arabidopsis:
+    bed: https://epd.expasy.org/ftp/epdnew/A_thaliana/current/At_EPDnew.bed
+    genome: https://ftp.ensemblgenomes.org/pub/plants/current/fasta/arabidopsis_thaliana/dna/Arabidopsis_thaliana.TAIR10.dna.toplevel.fa.gz
+
+window: {upstream: 249, downstream: 50}   # 300 bp around the TSS (classic EPD window)
+max_pos_per_species: 15000
+neg_pool_factor: 20        # random genomic windows sampled per positive, then GC-matched
+neg_gc_bins: 20
+neg_min_dist: 500          # negatives must be >= this far from any EPD TSS
+
+clustering:
+  method: auto             # auto | mmseqs | kmer  (auto = MMseqs2 if installed, else k-mer fallback)
+  identity: 0.8
+  kmer_k: 10
+  min_shared_frac: 0.10    # ~80% identity for 10-mers (0.8^10 ~ 0.107)
+split_fractions: {train: 0.8, val: 0.1, test: 0.1}
+cross_species_filter: true # drop target-species seqs similar to source-species training seqs
+
+lm_backend: hf             # hf | mock (mock = fast fake embeddings, used only for smoke tests)
+mock_dim: 128
+lm:
+  dnabert2: {hf_id: zhihan1996/DNABERT-2-117M, max_len: 128, batch_size: 64}
+  nt:       {hf_id: InstaDeepAI/nucleotide-transformer-v2-50m-multi-species, max_len: 64, batch_size: 64}
+fusion_lm: dnabert2        # which frozen LM feeds the fusion model
+
+models: [gc_logreg, kmer_logreg, cnn, cnn_bilstm, fusion, fusion_concat, fusion_onehot_only,
+         fusion_emb_only, dnabert2_frozen, nt_frozen, dnabert2_ft, nt_ft]
+random_split_models: [gc_logreg, kmer_logreg, cnn, cnn_bilstm, fusion, dnabert2_frozen, nt_frozen]
+
+train:                     # models trained from scratch / on frozen embeddings
+  epochs: 30
+  patience: 5
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.01
+  dropout: 0.3
+  optimizer: AdamW
+  loss: BCEWithLogits
+ft:                        # full fine-tuning of the language models
+  epochs: 3
+  batch_size: 32
+  lr: 0.00002
+  weight_decay: 0.01
+  max_train: 20000
+  seeds: [0]               # fine-tuning is expensive: fewer seeds

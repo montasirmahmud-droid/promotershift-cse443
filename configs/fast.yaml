@@ -1,0 +1,6 @@
+﻿max_pos_per_species: 10000
+seeds: [0, 1, 2]
+models: [gc_logreg, kmer_logreg, cnn, cnn_bilstm, fusion, fusion_concat, fusion_onehot_only, fusion_emb_only, dnabert2_frozen, nt_frozen]
+random_split_models: [gc_logreg, kmer_logreg, cnn, fusion, dnabert2_frozen, nt_frozen]
+train: {epochs: 20, patience: 4, batch_size: 128, lr: 0.001, weight_decay: 0.01, dropout: 0.3}
+ft: {epochs: 3, batch_size: 16, lr: 0.00002, weight_decay: 0.01, max_train: 6000, seeds: [0]}
