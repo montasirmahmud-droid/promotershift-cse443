@@ -1,0 +1,5 @@
+train,human,mouse,fly,arabidopsis
+human,0.543,0.42,0.091,0.075
+mouse,0.529,0.478,0.169,0.132
+fly,0.324,0.28,0.437,0.088
+arabidopsis,0.397,0.343,0.103,0.58

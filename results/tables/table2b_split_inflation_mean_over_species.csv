@@ -1,0 +1,7 @@
+model,MCC_random,MCC_homology,MCC_drop
+gc_logreg,-0.004,0.022,-0.026
+kmer_logreg,0.502,0.507,-0.005
+cnn,0.697,0.649,0.048
+fusion,0.72,0.674,0.045
+dnabert2_frozen,0.546,0.516,0.029
+nt_frozen,0.54,0.511,0.029

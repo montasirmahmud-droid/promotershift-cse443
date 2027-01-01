@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Model & Within & Cross-species & Gap \\
+\midrule
+CNN & 0.648 $\pm$ 0.008 & 0.360 $\pm$ 0.003 & 0.289 \\
+Fusion (gated) & 0.674 $\pm$ 0.005 & 0.367 $\pm$ 0.012 & 0.308 \\
+Fusion (concat) & 0.687 $\pm$ 0.005 & 0.396 $\pm$ 0.004 & 0.292 \\
+Fusion, one-hot only & 0.661 $\pm$ 0.008 & 0.376 $\pm$ 0.008 & 0.284 \\
+Fusion, embedding only & 0.509 $\pm$ 0.003 & 0.246 $\pm$ 0.010 & 0.264 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Fusion ablation: gated vs concatenation vs single-stream variants, with the CNN for reference.}
+\label{tab:ablation}
+\end{table}

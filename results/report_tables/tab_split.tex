@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Model & Random & Homology-aware & Drop \\
+\midrule
+GC logistic reg. & -0.004 & 0.022 & -0.026 \\
+5-mer logistic reg. & 0.502 & 0.507 & -0.005 \\
+CNN & 0.697 & 0.648 & 0.048 \\
+Fusion (gated) & 0.719 & 0.674 & 0.045 \\
+DNABERT-2 (frozen) & 0.546 & 0.517 & 0.029 \\
+NT v2-50M (frozen) & 0.540 & 0.511 & 0.029 \\
+\bottomrule
+\end{tabular}
+}
+\caption{MCC under random vs homology-aware splits (mean over the four species and seeds).}
+\label{tab:split}
+\end{table}

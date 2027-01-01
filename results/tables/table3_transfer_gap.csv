@@ -1,0 +1,11 @@
+model,MCC_within,MCC_cross_raw,MCC_cross_filtered,gap
+gc_logreg,0.022,0.005,0.004,0.018
+kmer_logreg,0.507,0.183,0.184,0.323
+cnn,0.648,0.358,0.357,0.292
+cnn_bilstm,0.617,0.256,0.255,0.362
+fusion,0.674,0.379,0.378,0.297
+dnabert2_frozen,0.517,0.259,0.259,0.258
+nt_frozen,0.511,0.28,0.279,0.232
+fusion_concat,0.687,0.408,0.406,0.281
+fusion_onehot_only,0.661,0.373,0.372,0.289
+fusion_emb_only,0.509,0.258,0.257,0.252

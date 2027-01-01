@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Model & Within & Cross-species & Gap \\
+\midrule
+GC logistic reg. & 0.022 $\pm$ 0.000 & 0.004 $\pm$ 0.000 & 0.018 \\
+5-mer logistic reg. & 0.507 $\pm$ 0.000 & 0.197 $\pm$ 0.000 & 0.310 \\
+CNN & 0.648 $\pm$ 0.008 & 0.360 $\pm$ 0.003 & 0.289 \\
+CNN-BiLSTM & 0.617 $\pm$ 0.003 & 0.257 $\pm$ 0.013 & 0.360 \\
+Fusion (gated) & 0.674 $\pm$ 0.005 & 0.367 $\pm$ 0.012 & 0.308 \\
+Fusion (concat) & 0.687 $\pm$ 0.005 & 0.396 $\pm$ 0.004 & 0.292 \\
+Fusion, one-hot only & 0.661 $\pm$ 0.008 & 0.376 $\pm$ 0.008 & 0.284 \\
+Fusion, embedding only & 0.509 $\pm$ 0.003 & 0.246 $\pm$ 0.010 & 0.264 \\
+DNABERT-2 (frozen) & 0.517 $\pm$ 0.005 & 0.246 $\pm$ 0.008 & 0.270 \\
+NT v2-50M (frozen) & 0.511 $\pm$ 0.003 & 0.285 $\pm$ 0.001 & 0.226 \\
+\bottomrule
+\end{tabular}
+}
+\caption{MCC within species vs on unseen species (target test split, similarity-filtered); std over seeds of the species-averaged MCC.}
+\label{tab:transfer}
+\end{table}

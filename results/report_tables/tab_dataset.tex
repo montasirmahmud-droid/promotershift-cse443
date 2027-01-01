@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Species & Positives & Negatives & GC pos. & GC neg. & Clusters & Largest & Train/Val/Test \\
+\midrule
+Human & 7202 & 7202 & 0.563 & 0.559 & 11639 & 1968 & 11523/1441/1440 \\
+Mouse & 6669 & 6669 & 0.529 & 0.524 & 9855 & 3045 & 10670/1334/1334 \\
+Fly & 10000 & 10000 & 0.405 & 0.405 & 17837 & 358 & 16000/2000/2000 \\
+Arabidopsis & 10000 & 10000 & 0.340 & 0.341 & 18474 & 313 & 16000/2000/2000 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Datasets after GC balancing and homology-aware splitting (80/10/10 by cluster).}
+\label{tab:dataset}
+\end{table}

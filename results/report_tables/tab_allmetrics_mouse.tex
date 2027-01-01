@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & Accuracy & Precision & Recall & F1 & MCC & AUROC & AUPRC \\
+\midrule
+GC logistic reg. & 0.535 $\pm$ 0.000 & 0.593 $\pm$ 0.000 & 0.294 $\pm$ 0.000 & 0.393 $\pm$ 0.000 & 0.095 $\pm$ 0.000 & 0.533 $\pm$ 0.000 & 0.551 $\pm$ 0.000 \\
+5-mer logistic reg. & 0.725 $\pm$ 0.000 & 0.736 $\pm$ 0.000 & 0.722 $\pm$ 0.000 & 0.729 $\pm$ 0.000 & 0.450 $\pm$ 0.000 & 0.787 $\pm$ 0.000 & 0.805 $\pm$ 0.000 \\
+CNN & 0.818 $\pm$ 0.008 & 0.799 $\pm$ 0.018 & 0.862 $\pm$ 0.011 & 0.829 $\pm$ 0.005 & 0.638 $\pm$ 0.016 & 0.904 $\pm$ 0.005 & 0.906 $\pm$ 0.004 \\
+CNN-BiLSTM & 0.753 $\pm$ 0.004 & 0.790 $\pm$ 0.018 & 0.707 $\pm$ 0.031 & 0.745 $\pm$ 0.010 & 0.511 $\pm$ 0.008 & 0.839 $\pm$ 0.006 & 0.859 $\pm$ 0.004 \\
+Fusion (gated) & 0.813 $\pm$ 0.006 & 0.785 $\pm$ 0.029 & 0.879 $\pm$ 0.037 & 0.828 $\pm$ 0.001 & 0.633 $\pm$ 0.008 & 0.911 $\pm$ 0.004 & 0.919 $\pm$ 0.003 \\
+Fusion (concat) & 0.827 $\pm$ 0.005 & 0.821 $\pm$ 0.019 & 0.850 $\pm$ 0.038 & 0.834 $\pm$ 0.010 & 0.656 $\pm$ 0.010 & 0.914 $\pm$ 0.000 & 0.924 $\pm$ 0.001 \\
+Fusion, one-hot only & 0.806 $\pm$ 0.003 & 0.757 $\pm$ 0.006 & 0.913 $\pm$ 0.005 & 0.828 $\pm$ 0.002 & 0.623 $\pm$ 0.006 & 0.905 $\pm$ 0.002 & 0.909 $\pm$ 0.003 \\
+Fusion, embedding only & 0.738 $\pm$ 0.000 & 0.750 $\pm$ 0.019 & 0.735 $\pm$ 0.035 & 0.742 $\pm$ 0.009 & 0.478 $\pm$ 0.003 & 0.824 $\pm$ 0.001 & 0.846 $\pm$ 0.002 \\
+DNABERT-2 (frozen) & 0.728 $\pm$ 0.016 & 0.719 $\pm$ 0.043 & 0.785 $\pm$ 0.070 & 0.746 $\pm$ 0.011 & 0.463 $\pm$ 0.022 & 0.821 $\pm$ 0.002 & 0.844 $\pm$ 0.001 \\
+NT v2-50M (frozen) & 0.721 $\pm$ 0.002 & 0.745 $\pm$ 0.025 & 0.695 $\pm$ 0.050 & 0.717 $\pm$ 0.017 & 0.445 $\pm$ 0.003 & 0.810 $\pm$ 0.002 & 0.835 $\pm$ 0.001 \\
+\bottomrule
+\end{tabular}
+}
+\caption{All metrics, Mouse, homology-aware test split (mean $\pm$ std over seeds).}
+\label{tab:all_mouse}
+\end{table}
